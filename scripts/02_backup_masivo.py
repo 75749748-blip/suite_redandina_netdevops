@@ -69,7 +69,7 @@ def guardar(nombre_archivo, contenido):
 
 
 def respaldar(router, anio):
-    print(f"\n[+] Respladando {router['hostname']} ({router['ip']}) ...", flush=True)
+    print(f"\n[+] Respaldando {router['hostname']} ({router['ip']}) ...", flush=True)
     conexion = conectar(router)
 
     running = conexion.send_command("show running-config", read_timeout=120)

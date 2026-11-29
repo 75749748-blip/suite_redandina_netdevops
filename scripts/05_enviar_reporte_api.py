@@ -15,6 +15,7 @@
 
 import json
 import os
+import re
 import sys
 
 import requests
@@ -29,8 +30,12 @@ JSON_PATH = os.path.join(BASE_DIR, "datos", "inventario_regional.json")
 
 
 def construir_headers(token):
-    """Normaliza el token: acepta 'Bearer xxx' o solo 'xxx'."""
-    valor = token if token.lower().startswith("bearer") else f"Bearer {token}"
+    """Normaliza el token: acepta 'Bearer xxx', 'Bearer_xxx' o solo 'xxx'."""
+    valor = token.strip()
+    if valor.lower().startswith("bearer"):
+        valor = "Bearer " + re.sub(r"^bearer[ _]*", "", valor, flags=re.I)
+    else:
+        valor = f"Bearer {valor}"
     return {
         "Authorization": valor,
         "Content-Type": "application/json",

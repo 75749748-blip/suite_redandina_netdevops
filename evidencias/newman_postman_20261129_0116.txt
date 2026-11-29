@@ -1,0 +1,38 @@
+﻿newman
+
+RedAndina_NOC_Collection
+
+→ 01 - GET Estado de Sede
+  GET https://httpbin.org/get?sede=Huaraz&router=RTR-CORE-HUARAZ [200 OK, 834B, 713ms]
+  √  Status code es 200 OK
+  √  La API devuelve la sede consultada
+
+→ 02 - POST Registro de Inventario
+  POST https://httpbin.org/post [200 OK, 2.83kB, 122ms]
+  √  Status code es 200 OK
+  √  La API recibe los 5 routers del inventario
+
+→ 03 - PUT Actualización de Enlace
+  PUT https://httpbin.org/put [200 OK, 977B, 108ms]
+  √  Status code es 200 OK
+  √  La API confirma la interfaz y el estado
+
+┌─────────────────────────┬─────────────────────┬────────────────────┐
+│                         │            executed │             failed │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│              iterations │                   1 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│                requests │                   3 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│            test-scripts │                   3 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│      prerequest-scripts │                   0 │                  0 │
+├─────────────────────────┼─────────────────────┼────────────────────┤
+│              assertions │                   6 │                  0 │
+├─────────────────────────┴─────────────────────┴────────────────────┤
+│ total run duration: 1215ms                                         │
+├────────────────────────────────────────────────────────────────────┤
+│ total data received: 3.73kB (approx)                               │
+├────────────────────────────────────────────────────────────────────┤
+│ average response time: 314ms [min: 108ms, max: 713ms, s.d.: 281ms] │
+└────────────────────────────────────────────────────────────────────┘

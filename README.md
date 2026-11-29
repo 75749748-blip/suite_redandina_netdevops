@@ -115,6 +115,15 @@ RONDAS=3 INTERVALO=15 python3 scripts/03_vigilante_triggers.py
 2. **POST** `https://httpbin.org/post` (body: `inventario_regional.json`)
 3. **PUT** `https://httpbin.org/put` (body: `{"interfaz": "Loopback10", "estado": "ACTIVO"}`)
 
-## 8. Autor
+## 8. Evidencias de ejecución
+
+El informe consolidado `evidencias/informe_evidencias.pdf` reúne las salidas reales de cada
+fase: topología del laboratorio, vecindad OSPF, respaldos, prueba de estrés, Postman y Git.
+
+* `evidencias/topologia_gns3.png` — laboratorio GNS3 con los siete nodos activos.
+* `evidencias/newman_postman_*.txt` — colección ejecutada (3/3 peticiones, 6 aserciones).
+* `logs/` — aprovisionamiento, respaldos, auditoría del vigilante y envío a la API.
+
+## 9. Autor
 
 Ivan — Red-Andina Telecom, Región Áncash.
