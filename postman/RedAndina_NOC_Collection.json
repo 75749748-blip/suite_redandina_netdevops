@@ -1,0 +1,168 @@
+﻿{
+  "info": {
+    "_postman_id": "b7c1a5e2-4f3d-4a91-9c2e-7d1f0a6b8c33",
+    "name": "RedAndina_NOC_Collection",
+    "description": "Colección de validación de la API de monitoreo de Red-Andina Telecom (Región Áncash). Incluye consulta de estado de sede (GET), registro de inventario regional (POST) y actualización simulada de estado de enlace (PUT). Todas las peticiones usan Bearer Token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - GET Estado de Sede",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code es 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('La API devuelve la sede consultada', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.args.sede).to.eql('Huaraz');",
+              "    pm.expect(json.args.router).to.eql('RTR-CORE-HUARAZ');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer RedAndina_2026_Sec",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://httpbin.org/get?sede=Huaraz&router=RTR-CORE-HUARAZ",
+          "protocol": "https",
+          "host": ["httpbin", "org"],
+          "path": ["get"],
+          "query": [
+            { "key": "sede", "value": "Huaraz" },
+            { "key": "router", "value": "RTR-CORE-HUARAZ" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02 - POST Registro de Inventario",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code es 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('La API recibe los 5 routers del inventario', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.json.total_routers).to.eql(5);",
+              "    pm.expect(json.json.total_loopbacks).to.eql(15);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer RedAndina_2026_Sec",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"operadora\": \"Red-Andina Telecom\",\n    \"region\": \"Ancash\",\n    \"total_routers\": 5,\n    \"total_loopbacks\": 15,\n    \"routers\": [\n        { \"hostname\": \"RTR-CORE-HUARAZ\", \"ip_gestion\": \"192.168.1.1\", \"sede\": \"Huaraz\", \"modelo\": \"Cisco 3745\", \"total_loopbacks\": 3 },\n        { \"hostname\": \"RTR-SUC-CARAZ\", \"ip_gestion\": \"192.168.1.2\", \"sede\": \"Caraz\", \"modelo\": \"Cisco 3745\", \"total_loopbacks\": 3 },\n        { \"hostname\": \"RTR-SUC-CARHUAZ\", \"ip_gestion\": \"192.168.1.3\", \"sede\": \"Carhuaz\", \"modelo\": \"Cisco 3745\", \"total_loopbacks\": 3 },\n        { \"hostname\": \"RTR-SUC-YUNGAY\", \"ip_gestion\": \"192.168.1.4\", \"sede\": \"Yungay\", \"modelo\": \"Cisco 3745\", \"total_loopbacks\": 3 },\n        { \"hostname\": \"RTR-SUC-CHIMBOTE\", \"ip_gestion\": \"192.168.1.5\", \"sede\": \"Chimbote\", \"modelo\": \"Cisco 3745\", \"total_loopbacks\": 3 }\n    ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://httpbin.org/post",
+          "protocol": "https",
+          "host": ["httpbin", "org"],
+          "path": ["post"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03 - PUT Actualización de Enlace",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code es 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('La API confirma la interfaz y el estado', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.json.interfaz).to.eql('Loopback10');",
+              "    pm.expect(json.json.estado).to.eql('ACTIVO');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer RedAndina_2026_Sec",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"interfaz\": \"Loopback10\",\n    \"estado\": \"ACTIVO\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://httpbin.org/put",
+          "protocol": "https",
+          "host": ["httpbin", "org"],
+          "path": ["put"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://httpbin.org",
+      "type": "string"
+    }
+  ]
+}
