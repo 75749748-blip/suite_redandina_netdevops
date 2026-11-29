@@ -120,7 +120,7 @@ RONDAS=3 INTERVALO=15 python3 scripts/03_vigilante_triggers.py
 El informe consolidado `evidencias/informe_evidencias.pdf` reúne las salidas reales de cada
 fase: topología del laboratorio, vecindad OSPF, respaldos, prueba de estrés, Postman y Git.
 
-* `evidencias/topologia_gns3.png` — laboratorio GNS3 con los siete nodos activos.
+* `evidencias/topologia_gns3.png` — laboratorio GNS3 con los ocho nodos activos (5 routers, switch SW-CORE, NAT y nodo de automatización).
 * `evidencias/newman_postman_*.txt` — colección ejecutada (3/3 peticiones, 6 aserciones).
 * `logs/` — aprovisionamiento, respaldos, auditoría del vigilante y envío a la API.
 

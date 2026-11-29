@@ -4,7 +4,7 @@ Orden recomendado para la exposición. Cada bloque indica **qué abrir**, **qué
 
 ## 0. Antes de empezar (5 minutos)
 
-1. Abrir **GNS3** y el proyecto `RED-ANDINA-ANCASH-FINAL`; pulsar ▶ (Start all). Esperar los 7 indicadores verdes.
+1. Abrir **GNS3** y el proyecto `RED-ANDINA-ANCASH-FINAL`; pulsar ▶ (Start all). Esperar a que los 8 nodos queden en verde.
 2. Abrir **Windows Terminal** y conectar al nodo de automatización (ver §2). Dejar la sesión lista.
 3. Abrir **Postman** con la colección `RedAndina_NOC_Collection` ya importada.
 4. Abrir el informe `evidencias/informe_evidencias.pdf` en una pestaña aparte.
